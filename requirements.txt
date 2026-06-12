@@ -1,0 +1,98 @@
+2-DOF PLANAR ROBOTIC ARM
+=========================================================
+
+1 - PROJECT OVERVIEW
+  - Purpose statement     One paragraph — what problem this solves and why you
+                          built it (not "to learn robotics")
+
+  - Scope                 What's in and explicitly what's out — e.g. "no
+                          dynamics modeling, no force control"
+
+  - Design constraints    Budget, off-the-shelf components, print volume,
+                          available tools
+
+2 — FUNCTIONAL REQUIREMENTS
+---------------------------------------------------------------------------------
+  - Motion requirements   DOF count, joint ranges (e.g. J1: ±90°, J2: ±120°),
+                          link lengths, total reach
+
+  - Workspace requirement Target reachable area — e.g. "min 200×200 mm planar
+                          envelope at 150 mm from base"
+
+  - Positioning accuracy  End-effector repeatability target — the number you
+                          will measure and report
+
+  - Control loop rate     Minimum update frequency (Z Hz) and why that rate
+                          was chosen
+
+  - IK solution           Must support both elbow-up and elbow-down
+                          configurations, or state the justification for one
+
+SECTION 3 — PERFORMANCE REQUIREMENTS
+---------------------------------------------------------------------------------
+  - Repeatability target  Specific value with test method — e.g. "≤ 2 mm over
+                          20 trials, measured with digital caliper"
+
+  - FK/IK solver accuracy Allowable FK→IK→FK round-trip error — e.g. "< 0.1°
+                          joint angle error"
+
+  - Servo response        Acceptable settling time or max angular velocity for
+                          your actuators
+
+  - Structural stiffness  Max deflection under self-weight — note if you
+                          analyzed or estimated this
+
+SECTION 4 — DESIGN DECISIONS & TRADE-OFF LOG
+---------------------------------------------------------------------------------
+  - Actuator selection    Why hobby servos vs. steppers vs. DC motors —
+                          torque, cost, control complexity
+
+  - Analytical vs.        Justify the choice — closed-form preferred for
+    numerical IK          real-time at Z Hz on a microcontroller
+
+  - Link geometry         Why these link lengths — what workspace envelope
+                          drove the sizing
+
+  - Material / fab        3D printed PLA/PETG vs. other options; wall
+                          thickness and infill reasoning
+
+  - Serial comm.          Why serial at Z Hz, not I2C/SPI/PWM direct —
+    protocol              latency and simplicity trade-off
+
+SECTION 5 — VERIFICATION & ACCEPTANCE CRITERIA
+---------------------------------------------------------------------------------
+  - Kinematics unit tests FK tested against known configurations; IK
+                          round-trip error within spec
+
+  - Workspace coverage    Sweep joint ranges, compare computed reachable area
+                          to requirement
+
+  - Repeatability test    Command same target pose N times, measure
+    protocol              end-effector position, report mean + std dev
+
+  - Control loop timing   Verify Z Hz maintained over a 60-second run;
+                          log any dropped cycles
+
+
+SECTION 6 — BILL OF MATERIALS
+---------------------------------------------------------------------------------
+  - Components table      Part name, quantity, supplier, cost —
+                          servos, fasteners, MCU, print filament
+
+  - Total cost            Shows you understand project scoping and
+                          resource constraints
+
+  - Print settings        Material, layer height, infill % for each
+                          structural part
+
+
+SECTION 7 — RESULTS SUMMARY & OPEN ITEMS
+---------------------------------------------------------------------------------
+  - Requirements          For each requirement in §2–3: met / not met /
+    traceability          partially met, with measured value
+
+  - Known limitations     Backlash, servo resolution floor, thermal drift —
+                          be honest and specific
+
+  - Future work           Trajectory planning, Jacobian-based velocity control,
+                          force sensing — signals your roadmap
